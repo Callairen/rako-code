@@ -16,7 +16,10 @@ test('landing → demo → profile → level → XP persists after reload', asyn
   await expect(page.getByRole('dialog')).toContainText('XP');
   await page.reload();
   await page.goto('/#/profile');
-  await expect(page.getByText('30 XP').first()).toBeVisible();
+  // Daily missions are picked per profile, so a mission bonus can add XP: assert at least the level reward.
+  const xp = page.getByText(/^\d+ XP$/).first();
+  await expect(xp).toBeVisible();
+  expect(parseInt((await xp.textContent()) ?? '0', 10)).toBeGreaterThanOrEqual(30);
 });
 
 test('a wrong program shows feedback and awards nothing', async ({ page }) => {
