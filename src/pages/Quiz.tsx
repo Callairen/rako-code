@@ -101,6 +101,7 @@ function QuizInner({ target, source, jump }: { target: number; source: number; j
             </div>
             <Button
               tone="mint"
+              className="self-start"
               disabled={picked === null}
               onClick={() => picked !== null && void answer(picked === q.answer)}
             >

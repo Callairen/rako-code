@@ -121,6 +121,7 @@ export function PredictPanel({
       </div>
       <Button
         tone="mint"
+        className="self-start"
         disabled={picked === null}
         onClick={() => picked !== null && onAnswer(picked === predict.answer, picked)}
       >
