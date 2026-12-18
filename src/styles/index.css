@@ -1,0 +1,504 @@
+@import '@fontsource/fredoka/latin-500.css';
+@import '@fontsource/fredoka/latin-600.css';
+@import '@fontsource/fredoka/latin-700.css';
+@import '@fontsource/nunito/latin-400.css';
+@import '@fontsource/nunito/latin-600.css';
+@import '@fontsource/nunito/latin-700.css';
+@import '@fontsource/nunito/latin-800.css';
+@import 'tailwindcss';
+
+/* ---- Design tokens (see docs/STYLE_GUIDE.md) ---- */
+:root {
+  --sky-50: #f2faff;
+  --sky-100: #e3f4ff;
+  --lagoon-200: #bde7ff;
+  --lagoon-300: #8ed6fb;
+  --primary-500: #2ea8f0;
+  --primary-600: #1a8bd6;
+  --deep-700: #145fa8;
+  --abyss-800: #0e3f73;
+  --abyss-900: #0a2a4f;
+  --ink-900: #12324f;
+  --ink-600: #4a6480;
+  --coral-400: #ff8a7a;
+  --sun-300: #ffd45e;
+  --mint-400: #43d3a6;
+  --berry-400: #ff6b8b;
+  --shell-200: #ffe9d6;
+  --radius-card: 28px;
+  --radius-tile: 20px;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-sky-50: var(--sky-50);
+  --color-sky-100: var(--sky-100);
+  --color-lagoon-200: var(--lagoon-200);
+  --color-lagoon-300: var(--lagoon-300);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-deep-700: var(--deep-700);
+  --color-abyss-800: var(--abyss-800);
+  --color-abyss-900: var(--abyss-900);
+  --color-ink-900: var(--ink-900);
+  --color-ink-600: var(--ink-600);
+  --color-coral-400: var(--coral-400);
+  --color-sun-300: var(--sun-300);
+  --color-mint-400: var(--mint-400);
+  --color-berry-400: var(--berry-400);
+  --color-shell-200: var(--shell-200);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--sky-50);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+}
+a {
+  color: var(--deep-700);
+}
+:focus-visible {
+  outline: 4px solid var(--ink-900);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- "Pebble" buttons: a solid shadow shape instead of a border ---- */
+.pebble {
+  --pebble-bg: var(--primary-500);
+  --pebble-fg: var(--ink-900);
+  --pebble-shadow: var(--deep-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.55rem 1.5rem;
+  border: 0;
+  border-radius: 999px 999px 999px 999px / 60% 60% 60% 60%;
+  background: var(--pebble-bg);
+  color: var(--pebble-fg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 0 0 var(--pebble-shadow);
+  transform: translateY(0);
+  transition:
+    transform 0.09s ease,
+    box-shadow 0.09s ease,
+    filter 0.15s;
+  user-select: none;
+}
+.pebble:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 0 var(--pebble-shadow);
+  filter: brightness(1.04);
+}
+.pebble:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 0 var(--pebble-shadow);
+}
+.pebble[disabled],
+.pebble[aria-disabled='true'] {
+  --pebble-bg: #d9e6f0;
+  --pebble-fg: #4a6480;
+  --pebble-shadow: #b6c9d9;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+.pebble-sun {
+  --pebble-bg: var(--sun-300);
+  --pebble-shadow: #d9a420;
+}
+.pebble-mint {
+  --pebble-bg: var(--mint-400);
+  --pebble-shadow: #1f9a77;
+}
+.pebble-coral {
+  --pebble-bg: var(--coral-400);
+  --pebble-shadow: #d4604f;
+}
+.pebble-deep {
+  --pebble-bg: var(--deep-700);
+  --pebble-fg: #fff;
+  --pebble-shadow: var(--abyss-900);
+}
+.pebble-soft {
+  --pebble-bg: #fff;
+  --pebble-fg: var(--deep-700);
+  --pebble-shadow: var(--lagoon-300);
+}
+.pebble-lg {
+  min-height: 56px;
+  padding: 0.7rem 2rem;
+  font-size: 1.25rem;
+}
+.pebble-sm {
+  min-height: 44px;
+  padding: 0.35rem 1.1rem;
+  font-size: 1rem;
+}
+
+/* ---- Cards & chips (shadow shapes, no borders) ---- */
+.card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 0 0 var(--lagoon-200);
+  padding: 1.4rem;
+}
+.card-tint {
+  background: var(--sky-100);
+  border-radius: var(--radius-card);
+  padding: 1.4rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  background: var(--sky-100);
+  color: var(--ink-900);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.field {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink-900);
+  font: inherit;
+  font-weight: 600;
+  box-shadow:
+    inset 0 0 0 3px var(--primary-600),
+    0 5px 0 0 var(--lagoon-200);
+}
+.field::placeholder {
+  color: var(--ink-600);
+}
+.tile {
+  border: 0;
+  background: #fff;
+  border-radius: var(--radius-tile);
+  box-shadow: 0 5px 0 0 var(--lagoon-200);
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.tile:hover {
+  transform: translateY(-2px);
+}
+.tile[aria-pressed='true'],
+.tile[aria-checked='true'],
+.tile[data-selected='true'] {
+  background: var(--sun-300);
+  box-shadow: 0 5px 0 0 #d9a420;
+}
+
+/* ---- Rako & decoration animation ---- */
+@keyframes rk-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.025);
+  }
+}
+@keyframes rk-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95.5% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes rk-tail {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes rk-wave {
+  0%,
+  100% {
+    transform: rotate(-146deg);
+  }
+  50% {
+    transform: rotate(-112deg);
+  }
+}
+@keyframes rk-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes rk-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes rk-kick {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes rk-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+}
+@keyframes rk-drift {
+  from {
+    transform: translateX(-20%);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+@keyframes rk-drift-rev {
+  from {
+    transform: translateX(120vw) scaleX(-1);
+  }
+  to {
+    transform: translateX(-20%) scaleX(-1);
+  }
+}
+@keyframes rk-rise {
+  from {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+@keyframes rk-wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rk-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.rk-box {
+  transform-box: fill-box;
+}
+.rako-anim .rk-breathe {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+  animation: rk-breathe 3.6s ease-in-out infinite;
+}
+.rako-anim .rk-blink {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: rk-blink 5s infinite;
+}
+.rako-anim .rk-tail {
+  transform-origin: 148px 200px;
+  animation: rk-tail 3.2s ease-in-out infinite;
+}
+.rako-anim .rk-wave {
+  transform-origin: 168px 166px;
+  animation: rk-wave 0.9s ease-in-out infinite;
+}
+.rako-anim .rk-jump {
+  animation: rk-jump 0.7s ease-in-out infinite;
+}
+.rako-anim .rk-float {
+  animation: rk-float 2.4s ease-in-out infinite;
+}
+.rako-anim .rk-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rk-twinkle 1.4s ease-in-out infinite;
+}
+.pop-in {
+  animation: rk-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---- Print (teacher plans) ---- */
+@media print {
+  html {
+    font-size: 12pt;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card,
+  .card-tint {
+    box-shadow: none;
+    background: #fff;
+    break-inside: avoid;
+  }
+}
+
+/* ---- Slow ambient float used by scenery ---- */
+@keyframes rk-float-slow-kf {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.rk-float-slow {
+  animation: rk-float-slow-kf 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-float-slow {
+    animation: none;
+  }
+}
+html[data-reduce-motion='true'] .rk-float-slow {
+  animation: none;
+}
+html[data-text='large'] {
+  font-size: 21px;
+}
+html[data-contrast='high'] {
+  --ink-600: #12324f;
+}
+
+/* ---- Top navigation links ---- */
+a.nav-link {
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--deep-700);
+  text-decoration: none;
+}
+a.nav-link:hover {
+  background: var(--sky-100);
+}
+a.nav-link[aria-current='page'] {
+  background: var(--deep-700);
+  color: #fff;
+}
+
+/* Heading sizes live in the base layer so Tailwind utilities (text-2xl …) can still override them. */
+@layer base {
+  h1 {
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+}
